@@ -1,3 +1,4 @@
+
 index.html
 <!DOCTYPE html>
 <html lang="ko">
@@ -10,22 +11,18 @@ index.html
     <!-- ================================================================= -->
     <script>
         // 1. 해당 하부 페이지에서 노출할 지역명
-        const TARGET_REGION = "평택하수구 막힘 뚫음 "; 
-
+       const TARGET_REGION = "구리시";
         // 2. 해당 하부 페이지의 실제 GitHub 대표 URL (슬래시 유무에 유의해 정확히 기입)
-        const PAGE_URL = "https://sfoong176-design.github.io/37/"; 
+        const PAGE_URL = window.location.href;
     </script>
     <!-- ================================================================= -->
-
     <!-- [기본 공통 문구 설정] -->
     <script>
-        const TITLE_TEXT = '하수도 배관 막힘 뻥 뚫는 업체';
+        const TITLE_TEXT = '하수구막힘 뚫음';
         const SUB_DESC = '전지역 싱크대·배수구 역류 완벽 해결. 24시 긴급출동 30분 도착, 고압세척 및 배관내시경 기반 정밀 통수 전문 마스터입니다.';
-
         const FULL_TITLE = `${TARGET_REGION} ${TITLE_TEXT} | 24시 긴급출동`;
         const FULL_DESC = `${TARGET_REGION} ${TITLE_TEXT}. ${SUB_DESC}`;
         const KEYWORDS_TEXT = `${TARGET_REGION} ${TITLE_TEXT}, ${TARGET_REGION}하수구막힘, 배수구뚫음, 싱크대역류, 24시출동, 하수도고압세척, 변기막힘, 하수구막힘`;
-
         document.addEventListener('DOMContentLoaded', function() {
             // Document Head 및 Canonical/OG 업데이트
             document.title = FULL_TITLE;
@@ -35,25 +32,20 @@ index.html
             
             const ogUrlEl = document.getElementById('og-url');
             if (ogUrlEl) ogUrlEl.setAttribute('content', PAGE_URL);
-
             document.getElementById('meta-desc').setAttribute('content', FULL_DESC);
             document.getElementById('meta-keywords').setAttribute('content', KEYWORDS_TEXT);
             document.getElementById('og-title').setAttribute('content', FULL_TITLE);
             document.getElementById('og-desc').setAttribute('content', FULL_DESC);
-
             // 본문 data- 태그 동적 세팅
             document.querySelectorAll('[data-region]').forEach(el => el.textContent = TARGET_REGION);
             document.querySelectorAll('[data-title]').forEach(el => el.textContent = TITLE_TEXT);
             document.querySelectorAll('[data-desc]').forEach(el => el.textContent = SUB_DESC);
-
             // 네이버 지도 동적 렌더링
             const mapDiv = document.getElementById('map');
             initNaverMapLayout(mapDiv);
-
             // JSON-LD 구조화 데이터 동적 생성
             injectJsonLdSchema();
         });
-
         function injectJsonLdSchema() {
             const schemaData = {
                 "@context": "https://schema.org",
@@ -76,11 +68,9 @@ index.html
             script.text = JSON.stringify(schemaData);
             document.head.appendChild(script);
         }
-
         function initNaverMapLayout(element) {
             if (!element) return;
             const naverMapSearchUrl = `https://map.naver.com/v5/search/${encodeURIComponent(TARGET_REGION + ' 하수구막힘')}`;
-
             element.innerHTML = `
                 <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; color:#2d3748; background:linear-gradient(135deg, #ebf8ff, #edf2f7); padding:30px 20px; text-align:center; border-radius:8px;">
                     <i class="fa-solid fa-map-location-dot" style="font-size:3.5rem; color:#03cf5d; margin-bottom:15px;"></i>
@@ -96,7 +86,6 @@ index.html
                 </div>`;
         }
     </script>
-
     <!-- [SEO 기본 태그 (기본값 설정)] -->
     <title id="page-title">24시 긴급 출동 배관 설비 센터</title>
     <meta name="description" id="meta-desc" content="하수도 배관 막힘 뻥 뚫는 업체. 전지역 싱크대·배수구 역류 완벽 해결. 24시 긴급출동 30분 도착.">
@@ -104,7 +93,7 @@ index.html
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     
     <!-- [대표 URL Canonical 및 Open Graph] -->
-    <link rel="canonical" id="canonical-url" href="https://sfoong176-design.github.io/">
+    <link rel="canonical" id="canonical-url">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="24시 긴급 출동 배관 설비 센터">
     <meta property="og:title" id="og-title" content="24시 긴급 출동 배관 설비 센터">
@@ -116,7 +105,6 @@ index.html
     <meta name="naver-site-verification" content="52df341c2c4d96d5b3ae59cf8e9ba08d575cd80d">
     <meta name="naver-site-verification" content="e6b7aa03fc228359800be77b17d9413e0bfdb464">
     <meta name="google-site-verification" content="google077783705afc157f">
-
     <!-- External CSS & FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -1094,4 +1082,26 @@ index.html
         }
     </script>
 </body>
-</html>
+<!-- 페이지 맨 아래 사업자 정보 푸터 -->
+<footer class="biz-footer" aria-label="사업자 정보">
+  <p class="biz-footer__text">
+    1: 하나로네트워크 · 2: 산호대로955,102-2606 · 3: 이@상 · 4.등록: 703-54-00553
+  </p>
+</footer>
+<style>
+  .biz-footer {
+    width: 100%;
+    padding: 16px 12px;
+    margin-top: 32px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    text-align: center;
+    background: transparent;
+  }
+  .biz-footer__text {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #777777;
+    word-break: keep-all;
+  }
+</style>
